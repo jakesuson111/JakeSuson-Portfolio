@@ -1,0 +1,31 @@
+﻿@page "/contact"
+
+<div class="card">
+    <h1>Contact Me</h1>
+
+    <p>Email: susonjake111@email.com</p>
+    <p>Phone: 09914376257</p>
+
+    <h3>Send a Message</h3>
+
+    <input placeholder="Your Name" @bind="name" />
+    <br /><br />
+
+    <textarea placeholder="Your Message" @bind="message"></textarea>
+    <br /><br />
+
+    <button @onclick="SendMessage">Send</button>
+
+    <p>@status</p>
+</div>
+
+@code {
+    string name = "";
+    string message = "";
+    string status = "";
+
+    void SendMessage()
+    {
+        status = $"Thank you, {name}! Your message has been received.";
+    }
+}
